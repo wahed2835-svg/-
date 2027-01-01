@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">المؤذن</string>
+    <string name="nav_prayer_times">المواقيت</string>
+    <string name="nav_qibla">القبلة</string>
+    <string name="nav_services">الخدمات</string>
+    <string name="settings_title">الإعدادات</string>
+    <string name="shamcash_account_id" translatable="false">472ace5ed878adfbe3d90b30ff690c7c</string>
+</resources>

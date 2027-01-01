@@ -1,0 +1,144 @@
+{
+  "entities": {
+    "UserSettings": {
+      "title": "UserSettings",
+      "description": "Optional cloud-synced prayer preferences, theme, and last Quran reading position for an authenticated user.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owner."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Optional display name shown in settings."
+        },
+        "cityId": {
+          "type": "string",
+          "description": "Selected city identifier or gps."
+        },
+        "cityName": {
+          "type": "string",
+          "description": "Localized Arabic city name."
+        },
+        "latitude": {
+          "type": "number",
+          "description": "Latitude in decimal degrees."
+        },
+        "longitude": {
+          "type": "number",
+          "description": "Longitude in decimal degrees."
+        },
+        "timezoneOffsetHours": {
+          "type": "number",
+          "description": "UTC offset in hours."
+        },
+        "calculationMethod": {
+          "type": "string",
+          "enum": ["UMM_AL_QURA", "MWL", "EGYPT", "KARACHI", "ISNA"],
+          "description": "Prayer calculation convention."
+        },
+        "asrMethod": {
+          "type": "string",
+          "enum": ["STANDARD", "HANAFI"],
+          "description": "Asr juristic shadow method."
+        },
+        "offsetFajr": {
+          "type": "integer",
+          "description": "Manual minute adjustment for Fajr (-60 to 60)."
+        },
+        "offsetSunrise": {
+          "type": "integer",
+          "description": "Manual minute adjustment for Sunrise (-60 to 60)."
+        },
+        "offsetDhuhr": {
+          "type": "integer",
+          "description": "Manual minute adjustment for Dhuhr (-60 to 60)."
+        },
+        "offsetAsr": {
+          "type": "integer",
+          "description": "Manual minute adjustment for Asr (-60 to 60)."
+        },
+        "offsetMaghrib": {
+          "type": "integer",
+          "description": "Manual minute adjustment for Maghrib (-60 to 60)."
+        },
+        "offsetIsha": {
+          "type": "integer",
+          "description": "Manual minute adjustment for Isha (-60 to 60)."
+        },
+        "muazzinId": {
+          "type": "string",
+          "description": "Selected Adhan voice/tone identifier."
+        },
+        "alertMode": {
+          "type": "string",
+          "enum": ["SOUND", "VIBRATE", "SILENT"],
+          "description": "Alert notification mode."
+        },
+        "themeId": {
+          "type": "string",
+          "enum": ["ISLAMIC_GREEN", "CALM_DAY", "MIDNIGHT_DARK", "WARM_SAND"],
+          "description": "Selected app color theme."
+        },
+        "fontScale": {
+          "type": "number",
+          "description": "Accessible text scale factor (0.85 to 1.5)."
+        },
+        "use24Hour": {
+          "type": "boolean",
+          "description": "Whether clock uses 24-hour format."
+        },
+        "quranLastSurahId": {
+          "type": "integer",
+          "description": "Last read Surah number (1 to 114)."
+        },
+        "quranLastPage": {
+          "type": "integer",
+          "description": "Last read local Mushaf page index (1 to 604)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Immutable creation timestamp written via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last updated timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "cityId",
+        "cityName",
+        "latitude",
+        "longitude",
+        "timezoneOffsetHours",
+        "calculationMethod",
+        "asrMethod",
+        "offsetFajr",
+        "offsetSunrise",
+        "offsetDhuhr",
+        "offsetAsr",
+        "offsetMaghrib",
+        "offsetIsha",
+        "muazzinId",
+        "alertMode",
+        "themeId",
+        "fontScale",
+        "use24Hour",
+        "quranLastSurahId",
+        "quranLastPage",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "UserSettings" },
+      "description": "Per-user synced Al-Muazzin settings document strictly isolated by owner UID."
+    }
+  }
+}

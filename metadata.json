@@ -1,0 +1,6 @@
+{
+  "name": "المؤذن",
+  "description": "تطبيق إسلامي شامل يعمل بدون إنترنت: مواقيت الصلاة، بوصلة القبلة، القرآن الكريم، الأذكار، منبه الصلاة، ومزامنة اختيارية للإعدادات.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
